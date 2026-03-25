@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+         http://www.springframework.org/schema/beans
+         http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!--
+        ====================================================================
+        PART A : XML CONFIGURATION
+        ====================================================================
+    -->
+
+    <!-- ── Bean 1: CONSTRUCTOR INJECTION ───────────────────────────────── -->
+    <!--
+        All four fields (studentId, name, course, year) are injected
+        using <constructor-arg> tags in order.
+        type="" or index="" can be used to resolve ambiguity.
+    -->
+    <bean id="studentConstructor" class="com.training.xml.bean.Student">
+        <constructor-arg type="int"    value="1001"/>
+        <constructor-arg type="String" value="Rahul Sharma"/>
+        <constructor-arg type="String" value="Full Stack Application Development"/>
+        <constructor-arg type="int"    value="2"/>
+    </bean>
+
+    <!-- ── Bean 2: SETTER INJECTION ─────────────────────────────────────── -->
+    <!--
+        studentId and name are injected via constructor (required fields).
+        course and year are overridden using <property> (setter injection).
+    -->
+    <bean id="studentSetter" class="com.training.xml.bean.Student">
+        <!-- Constructor args for mandatory fields -->
+        <constructor-arg type="int"    value="1002"/>
+        <constructor-arg type="String" value="Priya Patel"/>
+        <constructor-arg type="String" value="DEFAULT_COURSE"/>
+        <constructor-arg type="int"    value="0"/>
+
+        <!-- Setter Injection overrides course and year -->
+        <property name="course" value="Data Science with Python"/>
+        <property name="year"   value="3"/>
+    </bean>
+
+</beans>
